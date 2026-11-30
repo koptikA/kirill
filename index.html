@@ -304,7 +304,7 @@ function showCode(name,wish){
   const ta=el("textarea",{id:"code",readonly:"",class:"codebox","aria-label":"Код чудика"});ta.value=code;
   const copy=el("button",{class:"ghost",type:"button",text:"Скопировать код",onclick:async()=>{try{await navigator.clipboard.writeText(code);copy.textContent="Скопировано"}catch(e){ta.focus();ta.select();copy.textContent="Выделено, нажми Ctrl+C"}}});
   mk.codeShown=true;mk.status.className="status";
-  mk.status.replaceChildren(el("div",{class:"notice"},[el("p",{style:"margin:0 0 8px",text:"Готово! Скопируй этот код и отправь Алёне. Она добавит твоего чудика на праздник."}),ta,el("div",{class:"row",style:"margin-top:8px"},[copy])]));
+  mk.status.replaceChildren(el("div",{class:"notice"},[el("p",{style:"margin:0 0 8px",text:"Готово! Скопируй этот код и отправь Алёне. Она добавит твоего чудика на праздник. Захочешь что-то поменять — собери чудика заново и пришли новый код вместо старого."}),ta,el("div",{class:"row",style:"margin-top:8px"},[copy])]));
   jump(mk.preview.firstChild);
 }
 async function importCode(){
